@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mazen | Front-End / Web Developer</title>
+
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/youtube/youtube-original.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/youtube/youtube-original.svg" type="image/svg+xml" />
+  <style>
+    :root{
+      --bg1:#070A12;
+      --bg2:#0B1633;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.09);
+      --text:#EAF0FF;
+      --muted:#B9C2E6;
+      --line: rgba(255,255,255,.14);
+      --brand:#7C5CFF;
+      --brand2:#19D3FF;
+      --good:#2EE59D;
+      --warn:#FFCE4A;
+      --shadow: 0 18px 70px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(124,92,255,.35), transparent 55%),
+        radial-gradient(900px 450px at 90% 5%, rgba(25,211,255,.25), transparent 55%),
+        radial-gradient(900px 650px at 40% 110%, rgba(46,229,157,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:22px 18px 80px}
+
+    /* Nav */
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,10,18,.75), rgba(7,10,18,.35));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      max-width:1100px; margin:0 auto; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: conic-gradient(from 180deg, var(--brand), var(--brand2), var(--good), var(--brand));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 12px 30px rgba(124,92,255,.25);
+      position:relative;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:9px;
+      border-radius:11px;
+      background: rgba(7,10,18,.8);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+
+    .navlinks{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      padding:10px 12px; border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      transition:.2s;
+      font-weight:700;
+      font-size:14px;
+    }
+    .pill:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.18); color:var(--text)}
+    .pill.active{background: rgba(124,92,255,.18); border-color: rgba(124,92,255,.35); color:var(--text)}
+
+    /* Hero */
+    .hero{
+      padding:48px 0 24px;
+      display:grid; grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:start;
+    }
+    @media (max-width: 900px){.hero{grid-template-columns:1fr; padding-top:28px}}
+
+    .headline{
+      background: linear-gradient(90deg, rgba(124,92,255,.95), rgba(25,211,255,.9));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      font-size:52px; line-height:1.03; margin:0 0 12px;
+      font-weight:900;
+      letter-spacing:-.6px;
+    }
+    @media (max-width:600px){.headline{font-size:38px}}
+
+    .sub{
+      margin:0 0 22px; color:var(--muted); font-size:18px; line-height:1.8;
+      max-width:680px;
+    }
+
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      padding:12px 16px; border-radius:14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:900; letter-spacing:.2px;
+      transition:.2s; display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn:hover{transform: translateY(-2px); border-color: rgba(255,255,255,.22)}
+    .btnPrimary{
+      background: linear-gradient(135deg, rgba(124,92,255,.85), rgba(25,211,255,.45));
+      border-color: rgba(124,92,255,.35);
+      box-shadow: 0 18px 70px rgba(124,92,255,.18);
+    }
+    .spark{width:10px; height:10px; border-radius:50%; background: var(--good); box-shadow: 0 0 0 4px rgba(46,229,157,.18)}
+
+    .rightCard{
+      padding:18px;
+      border-radius:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .rightCard:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(300px 180px at 20% 0%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(300px 180px at 100% 20%, rgba(25,211,255,.25), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .rightCard > *{position:relative}
+
+    .metaGrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+    .meta{
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .meta b{display:block; font-size:14px}
+    .meta span{color:var(--muted); font-size:13px}
+
+    .langBadge{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      padding:10px 12px; border-radius:16px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      margin-top:10px;
+    }
+    .badge{
+      padding:8px 10px; border-radius:999px;
+      background: rgba(124,92,255,.18);
+      border:1px solid rgba(124,92,255,.35);
+      font-weight:900; font-size:13px;
+    }
+    .badge.secondary{
+      background: rgba(25,211,255,.14);
+      border-color: rgba(25,211,255,.32);
+    }
+
+    /* Sections */
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px}
+    @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+
+    .card{
+      padding:18px;
+      border-radius:22px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .h2{margin:0 0 10px; font-size:18px; letter-spacing:.2px}
+    .p{margin:0; color:var(--muted); line-height:1.8; font-size:15px}
+
+    .skillList{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .chip{
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--text);
+      font-weight:800;
+      font-size:13px;
+    }
+    .chip i{opacity:.85; font-style:normal; color:var(--muted); margin-left:6px; font-weight:900}
+
+    footer{
+      margin-top:28px; color:var(--muted);
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      padding-top:18px;
+      border-top:1px solid rgba(255,255,255,.08);
+      font-size:14px;
+    }
+
+    /* subtle animated gradient */
+    .floatGlow{
+      position:absolute; right:-80px; top:-80px;
+      width:220px; height:220px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(25,211,255,.35), transparent 55%);
+      filter: blur(6px);
+      animation: pulse 5.5s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes pulse{
+      0%,100%{transform: translate(0,0) scale(1); opacity:.75}
+      50%{transform: translate(-10px,10px) scale(1.08); opacity:1}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:14px; color:var(--muted); font-weight:900">MazEn</div>
+          <div style="font-size:16px">Mazen Portfolio</div>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Main">
+        <a class="pill active" href="index.html">Home / الرئيسية</a>
+        <a class="pill" href="about.html">About / نبذة</a>
+        <a class="pill" href="projects.html">Projects / أعمالي</a>
+        <a class="pill" href="contact.html">Contact / تواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1 class="headline">Mazen<br><span style="font-size:26px; font-weight:900; letter-spacing:-.2px; color:rgba(234,240,255,.9);">مبرمج من المنصورة</span></h1>
+        <p class="sub">
+          <b>English:</b> I build clean, fast and modern web experiences.
+          <br>
+          <b>العربي:</b> بعمل مواقع سريعة ومرتبة بتصميم حديث — من غير تعقيد.
+          <br>
+          <span style="color:rgba(234,240,255,.95); font-weight:900">هدفّي دايمًا</span>: تجربة مستخدم أحسن + أداء قوي + تفاصيل حلوة.
+        </p>
+        <div class="ctaRow">
+          <a class="btn btnPrimary" href="projects.html">
+            <span class="spark" aria-hidden="true"></span>
+            See Projects / عرض الأعمال
+          </a>
+          <a class="btn" href="contact.html">Contact / تواصل</a>
+          <a class="btn" href="about.html">About / نبذة</a>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h2 class="h2">Highlights / أبرز نقاط</h2>
+            <p class="p">
+              • Arabic + English content
+              <br>• Responsive UI
+              <br>• تجربة مستخدم سريعة ومريحة
+              <br>• واجهات حديثة (Modern UI)
+            </p>
+          </div>
+          <div class="card">
+            <h2 class="h2">Fun fact / معلومة لطيفة</h2>
+            <p class="p">
+              عندي شغف إن كل صفحة تبقى “مبسطة” للزائر: ألوان رايقة، حركة خفيفة، ومحتوى واضح.
+              <br><span style="color:rgba(234,240,255,.95); font-weight:900">Let’s build something cool.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="rightCard">
+        <div class="floatGlow" aria-hidden="true"></div>
+        <h2 class="h2" style="margin-top:0">Quick Profile / بروفايل سريع</h2>
+        <p class="p">Mazen • Nabil • Programmer • Egypt / المنصورة</p>
+
+        <div class="langBadge">
+          <span class="badge">AR / عربي</span>
+          <span class="badge secondary">EN / English</span>
+        </div>
+
+        <div class="metaGrid">
+          <div class="meta">
+            <b>📍 Mansoura</b>
+            <span>المنصورة، مصر</span>
+          </div>
+          <div class="meta">
+            <b>🧠 Developer</b>
+            <span>Front-End / Web</span>
+          </div>
+          <div class="meta">
+            <b>⚡ Performance</b>
+            <span>سرعة + تنظيم</span>
+          </div>
+          <div class="meta">
+            <b>🎯 Focus</b>
+            <span>UX + UI</span>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding:14px; border-radius:18px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.10)">
+          <div style="font-weight:900; margin-bottom:8px">Featured work / أعمال مميزة</div>
+          <div style="display:flex; flex-direction:column; gap:8px">
+            <a class="pill" style="text-align:center" href="https://mezoooamr93-wq.github.io/FitZone-Pro/" target="_blank" rel="noopener">FitZone-Pro</a>
+            <a class="pill" style="text-align:center" href="https://mezoooamr93-wq.github.io/3id-/" target="_blank" rel="noopener">Eid Card / تهنئة بالعيد</a>
+            <a class="pill" style="text-align:center" href="projects.html">More / المزيد</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section style="margin-top:26px" class="grid2">
+      <div class="card">
+        <h2 class="h2">What I do / إيه اللي بعمله؟</h2>
+        <p class="p">
+          <b>EN:</b> Landing pages, portfolios, responsive layouts, and UI that feels premium.
+          <br>
+          <b>AR:</b> مواقع بروفايل، صفحات هبوط، وتصميم responsive — كل ده بشكل مرتب واحترافي.
+        </p>
+        <div class="skillList">
+          <div class="chip">HTML <i>Structure</i></div>
+          <div class="chip">CSS <i>Style</i></div>
+          <div class="chip">JS <i>Interactivity</i></div>
+          <div class="chip">UI/UX <i>Experience</i></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">Short message / رسالة قصيرة</h2>
+        <p class="p">
+          <b>Arabic:</b> أنا Mazen — من المنصورة — وبحب أحوّل الأفكار لمواقع تشتغل كويس وتبان أحسن.
+          <br>
+          <b>English:</b> I’m Mazen from Mansoura. I turn ideas into clean, working websites.
+          <br><br>
+          <span style="color:rgba(234,240,255,.95); font-weight:900">Let’s collaborate!</span>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Mazen • Egypt</div>
+      <div>Built with ❤️ • Arabic + English</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

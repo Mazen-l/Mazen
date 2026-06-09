@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Mazen</title>
+
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/youtube/youtube-original.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/youtube/youtube-original.svg" type="image/svg+xml" />
+  <style>
+    :root{
+      --bg1:#070A12; --bg2:#0B1633;
+      --text:#EAF0FF; --muted:#B9C2E6;
+      --brand:#7C5CFF; --brand2:#19D3FF; --good:#2EE59D;
+      --shadow: 0 18px 70px rgba(0,0,0,.45);
+      --line: rgba(255,255,255,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1000px 480px at 10% -10%, rgba(124,92,255,.35), transparent 55%),
+        radial-gradient(850px 420px at 90% 5%, rgba(25,211,255,.25), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1000px; margin:0 auto; padding:20px 18px 70px}
+
+    header{position:sticky; top:0; z-index:20; backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(7,10,18,.75), rgba(7,10,18,.35)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{max-width:1000px; margin:0 auto; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:900}
+    .logo{width:40px; height:40px; border-radius:14px; background: conic-gradient(from 180deg, var(--brand), var(--brand2), var(--good), var(--brand)); box-shadow: 0 0 0 1px rgba(255,255,255,.12)}
+    .navlinks{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{padding:10px 12px; border-radius:999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); color:var(--muted); font-weight:800; font-size:14px}
+    .pill.active{background: rgba(124,92,255,.18); border-color: rgba(124,92,255,.35); color:var(--text)}
+
+    .grid{display:grid; grid-template-columns: 1.05fr .95fr; gap:16px; margin-top:28px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border-radius:22px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    h1{margin:0; font-size:36px; letter-spacing:-.5px}
+    .lead{margin:8px 0 0; color:var(--muted); line-height:1.8; font-size:16px}
+
+    form{display:flex; flex-direction:column; gap:12px; margin-top:14px}
+    label{font-weight:900; color:rgba(234,240,255,.96); font-size:14px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      background: rgba(0,0,0,.20);
+      border:1px solid var(--line);
+      color:var(--text);
+      outline:none;
+      font-size:15px;
+    }
+    textarea{min-height:120px; resize:vertical}
+
+    .btn{
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      font-weight:950;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,.85), rgba(25,211,255,.45));
+      border-color: rgba(124,92,255,.35);
+      box-shadow: 0 18px 70px rgba(124,92,255,.18);
+    }
+    .btn:hover{transform: translateY(-2px)}
+
+    .infoGrid{display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px}
+    .infoItem{padding:12px; border-radius:18px; background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.10)}
+    .infoItem b{display:block; margin-bottom:6px}
+    .muted{color:var(--muted); line-height:1.8}
+
+    .copyBox{margin-top:12px; padding:12px; border-radius:18px; background: rgba(255,255,255,.04); border:1px dashed rgba(255,255,255,.18)}
+    code{color:rgba(234,240,255,.96)}
+
+    footer{margin-top:22px; padding-top:18px; border-top:1px solid rgba(255,255,255,.08); color:var(--muted); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:14px; color:var(--muted)">MazEn</div>
+          <div style="font-size:16px">Contact Mazen</div>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Main">
+        <a class="pill" href="index.html">Home / الرئيسية</a>
+        <a class="pill" href="about.html">About / نبذة</a>
+        <a class="pill" href="projects.html">Projects / أعمالي</a>
+        <a class="pill active" href="contact.html">Contact / تواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div>
+      <h1>Contact / تواصل</h1>
+      <p class="lead">
+        <b>EN:</b> Send me a message and let’s build something awesome.
+        <br>
+        <b>AR:</b> ابعتلي رسالة — خلّينا نعمل حاجة حلوة ومظبوطة.
+      </p>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:18px">Message / رساله</h2>
+        <p class="muted" style="margin:0">(Demo form) — هنعمل تحويل لبريدك لو حابب.</p>
+
+        <form id="contactForm">
+          <div>
+            <label for="name">Your Name / اسمك</label>
+            <input id="name" name="name" autocomplete="name" placeholder="مثال: محمد" />
+          </div>
+          <div>
+            <label for="email">Email / الإيميل</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+          </div>
+          <div>
+            <label for="subject">Subject / العنوان</label>
+            <input id="subject" name="subject" placeholder="مشروع / تعديل" />
+          </div>
+          <div>
+            <label for="message">Message / الرسالة</label>
+            <textarea id="message" name="message" placeholder="اكتب رسالتك هنا..."></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send / إرسال</button>
+        </form>
+
+        <div class="copyBox">
+          <div class="muted">لو عايز تربط النموذج ببريد حقيقي: استخدم mailto تحت.</div>
+          <div style="margin-top:8px">
+            <span class="muted">Example:</span> <code>mailto:your-email@example.com</code>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="infoItem">
+          <b>📞 واتساب / WhatsApp</b>
+          <div class="muted">اضغط للتواصل مباشرة — <span style="font-weight:900; color:rgba(234,240,255,.96)">01116404093</span></div>
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="pill" href="tel:+201116404093">📞 رقم اتصال: 01116404093</a>
+            <a class="pill" href="https://wa.me/201116404093" target="_blank" rel="noopener">💬 واتساب (WhatsApp): 01116404093</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h2 style="margin:0 0 10px; font-size:18px">Quick Info / معلومات سريعة</h2>
+        <div class="infoGrid">
+          <div class="infoItem">
+            <b>📍 Location / المكان</b>
+            <div class="muted">Mansoura, Egypt / المنصورة، مصر</div>
+          </div>
+          <div class="infoItem">
+            <b>🧑‍💻 Specialty / تخصصي</b>
+            <div class="muted">Front-End • UI • Responsive • Arabic/English</div>
+          </div>
+          <div class="infoItem">
+            <b>⚡ Style / ستايل</b>
+            <div class="muted">Design details + clean code + smooth experience</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="infoItem">
+          <b>🌐 Social Links / روابط</b>
+          <div class="muted">حط روابطك هنا (GitHub / Facebook / LinkedIn) بسهولة.</div>
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="pill" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a class="pill" href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="pill" href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+
+        <div class="infoItem" style="margin-top:12px">
+          <b>✉️ Email / الإيميل</b>
+          <div class="muted">ضع بريدك هنا (مثال):</div>
+          <div style="margin-top:8px; font-weight:900">mazen.nabil@example.com</div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Mazen • Mansoura</div>
+      <div>Built with ❤️ • Arabic + English</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const to = 'mazen.nabil@example.com'; // <-- عدّل الإيميل هنا
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject || 'Message')}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
+
